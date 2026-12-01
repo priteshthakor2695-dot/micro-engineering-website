@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Micro Engineering | Rolling Shutters</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#08111f;
+ --panel:#101e31;
+ --gold:#d6ad62;
+ --white:#f7f8fa;
+ --muted:#aab5c5;
+}
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:Arial,sans-serif;
+ line-height:1.6;
+}
+html{scroll-behavior:smooth}
+nav{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:18px 7%;background:#0b1728;
+ border-bottom:1px solid #27364a;
+ position:sticky;top:0;z-index:100;
+}
+.logo{font-size:19px;font-weight:800;color:var(--gold)}
+.logo small{display:block;color:white;font-size:10px;letter-spacing:3px}
+.links{display:flex;gap:25px}
+.links a{color:white;text-decoration:none;font-size:13px}
+.links a:hover{color:var(--gold)}
+.menu{display:none;color:var(--gold);font-size:27px;background:none;border:0}
+.hero{
+ min-height:590px;padding:100px 8%;
+ display:flex;align-items:center;
+ background:
+ linear-gradient(90deg,#08111f 10%,rgba(8,17,31,.88) 55%,rgba(8,17,31,.35)),
+ url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1800&q=85');
+ background-size:cover;background-position:center;
+}
+.hero-content{max-width:680px}
+.tag{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(38px,6vw,65px);line-height:1.12;margin:20px 0}
+h1 span{color:var(--gold)}
+.hero p{color:#c1cad7;max-width:550px;margin-bottom:30px}
+.btn{
+ display:inline-block;padding:14px 25px;
+ background:var(--gold);color:#111;
+ text-decoration:none;font-weight:bold;border-radius:3px;
+ margin:5px 8px 5px 0;
+}
+.btn-outline{background:transparent;color:white;border:1px solid var(--gold)}
+section{padding:80px 8%}
+.heading{text-align:center;margin-bottom:45px}
+.heading small{color:var(--gold);letter-spacing:3px}
+.heading h2{font-size:34px;margin-top:8px}
+.heading p{color:var(--muted);margin-top:8px}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ background:#101e31;padding:35px 8%;text-align:center;
+ gap:20px;
+}
+.stats h2{color:var(--gold);font-size:32px}
+.stats p{color:var(--muted);font-size:13px}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.card{
+ background:var(--panel);padding:30px 24px;
+ border:1px solid #26364c;border-radius:7px;
+ transition:.3s;
+}
+.card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.card .symbol{font-size:32px;color:var(--gold)}
+.card h3{margin:15px 0 8px}
+.card p{color:var(--muted);font-size:14px}
+.about{
+ background:#101e31;
+ display:grid;grid-template-columns:1fr 1fr;gap:45px;
+ align-items:center;
+}
+.about h2{font-size:36px;margin:12px 0}
+.about p{color:var(--muted);margin-bottom:16px}
+.about-image{
+ min-height:330px;border-radius:8px;
+ background:
+ linear-gradient(0deg,rgba(8,17,31,.2),rgba(8,17,31,.1)),
+ url('https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1000&q=85');
+ background-size:cover;background-position:center;
+}
+.points{color:var(--gold);margin:12px 0}
+.contact{
+ text-align:center;
+ background:linear-gradient(135deg,#14243a,#08111f);
+}
+.contact p{color:var(--muted);margin:12px auto 25px}
+.contact-info{margin:25px 0;color:#dce3ec}
+.contact-info a{color:var(--gold);text-decoration:none}
+footer{
+ padding:30px 8%;background:#050b14;text-align:center;
+ color:#8793a4;font-size:13px;
+}
+footer strong{color:var(--gold)}
+@media(max-width:750px){
+ .links{
+ display:none;position:absolute;top:65px;left:0;
+ width:100%;background:#0b1728;padding:25px;
+ flex-direction:column;gap:18px;
+ }
+ .links.show{display:flex}
+ .menu{display:block}
+ .hero{min-height:550px;padding:75px 7%}
+ .grid{grid-template-columns:1fr}
+ .about{grid-template-columns:1fr}
+ .stats{padding:25px 5%;gap:8px}
+ .stats h2{font-size:24px}
+ .stats p{font-size:11px}
+ section{padding:65px 7%}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="logo">
+  MICRO ENGINEERING
+  <small>STRONG • SECURE • RELIABLE</small>
+ </div>
+
+ <button class="menu" onclick="toggleMenu()">☰</button>
+
+ <div class="links" id="navLinks">
+  <a href="#home" onclick="toggleMenu()">HOME</a>
+  <a href="#services" onclick="toggleMenu()">SERVICES</a>
+  <a href="#about" onclick="toggleMenu()">ABOUT</a>
+  <a href="#contact" onclick="toggleMenu()">CONTACT</a>
+ </div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">ENGINEERING EXCELLENCE</div>
+  <h1>Advanced <span>Rolling Shutter</span> Solutions</h1>
+  <p>
+   Manufacturing, installation, repair and maintenance
+   of quality rolling shutters. Professional service
+   backed by 15+ years of experience.
+  </p>
+  <a href="#contact" class="btn">GET A QUOTATION</a>
+  <a href="tel:+919984989845" class="btn btn-outline">CALL NOW</a>
+ </div>
+</header>
+
+<div class="stats">
+ <div><h2>15+</h2><p>Years Experience</p></div>
+ <div><h2>Quality</h2><p>Professional Work</p></div>
+ <div><h2>Reliable</h2><p>Customer Service</p></div>
+</div>
+
+<section id="services">
+ <div class="heading">
+  <small>WHAT WE DO</small>
+  <h2>Our Services</h2>
+  <p>Professional shutter solutions for your business.</p>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <div class="symbol">▤</div>
+   <h3>Rolling Shutters</h3>
+   <p>Quality rolling shutter manufacturing and installation.</p>
+  </div>
+
+  <div class="card">
+   <div class="symbol">⚙</div>
+   <h3>Gear Shutters</h3>
+   <p>Reliable gear-operated shutter solutions and servicing.</p>
+  </div>
+
+  <div class="card">
+   <div class="symbol">ϟ</div>
+   <h3>Motor Shutters</h3>
+   <p>Motorized shutter installation, repair and maintenance.</p>
+  </div>
+
+  <div class="card">
+   <div class="symbol">🔧</div>
+   <h3>Repair Services</h3>
+   <p>Professional shutter inspection and repair work.</p>
+  </div>
+
+  <div class="card">
+   <div class="symbol">◉</div>
+   <h3>Maintenance</h3>
+   <p>Regular shutter check-up, oiling and greasing.</p>
+  </div>
+
+  <div class="card">
+   <div class="symbol">✓</div>
+   <h3>Technical Support</h3>
+   <p>Professional assistance for shutter-related problems.</p>
+  </div>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div>
+  <div class="tag">ABOUT OUR COMPANY</div>
+  <h2>Built on Quality. Driven by Trust.</h2>
+  <p>
+   Micro Engineering & Rolling Shutters provides
+   professional rolling shutter solutions with
+   a focus on quality, safety and reliability.
+  </p>
+  <div class="points">✓ 15+ Years of Experience</div>
+  <div class="points">✓ Professional Technicians</div>
+  <div class="points">✓ Quality Workmanship</div>
+  <div class="points">✓ Customer-Focused Service</div>
+ </div>
+ <div class="about-image"></div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="heading">
+  <small>LET'S WORK TOGETHER</small>
+  <h2>Need a Rolling Shutter Solution?</h2>
+  <p>Contact our team for enquiries and quotations.</p>
+ </div>
+
+ <div class="contact-info">
+  <p>Call: <a href="tel:+919984989845">+91 99849 89845</a></p>
+  <p>Call: <a href="tel:+919913341568">+91 99133 41568</a></p>
+  <p>Email: microengineering365@gmail.com</p>
+  <p>Plot No. 1204, Phase-1, GIDC Estate,<br>
+  Chatral, Ta-Kalol, Gandhinagar, Gujarat – 382729</p>
+ </div>
+
+ <a class="btn"
+ href="https://wa.me/919984989845?text=Hello%20Micro%20Engineering%2C%20I%20need%20a%20quotation.">
+ SEND WHATSAPP ENQUIRY
+ </a>
+</section>
+
+<footer>
+ <strong>MICRO ENGINEERING & ROLLING SHUTTERS</strong>
+ <p>Strong • Secure • Reliable</p>
+ <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("navLinks").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
